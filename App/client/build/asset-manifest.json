@@ -1,9 +1,10 @@
 {
   "files": {
-    "main.css": "/static/css/main.3fd3da23.css",
-    "main.js": "/static/js/main.a38f5e12.js",
+    "main.css": "/static/css/main.222d675c.css",
+    "main.js": "/static/js/main.fc7a6f32.js",
     "static/media/menu_img05.jpg": "/static/media/menu_img05.60ca47b72862bdf93c3d.jpg",
     "static/media/menu_img04.jpg": "/static/media/menu_img04.d199a572e90b4f07d777.jpg",
+    "static/media/port05.png": "/static/media/port05.66a5f315fd9bcecb6409.png",
     "static/media/port01.png": "/static/media/port01.41dccf894f5d40f936b8.png",
     "static/media/port04.png": "/static/media/port04.53f5b78ce3bff1ccebfa.png",
     "static/media/menu_img06.jpg": "/static/media/menu_img06.864eca305aef341d6bb2.jpg",
@@ -14,7 +15,6 @@
     "static/media/profile_blue-min.jpg": "/static/media/profile_blue-min.c99fd6e6c86c8698561e.jpg",
     "static/media/main-min.jpg": "/static/media/main-min.f81bad99dc1230322f05.jpg",
     "static/media/port02.png": "/static/media/port02.cde5748c468a49378f80.png",
-    "static/media/port05.png": "/static/media/port05.aaa3b1ccae31d32a562c.png",
     "static/media/Macbook.png": "/static/media/Macbook.c22f3d51644fe8975f10.png",
     "static/media/work02.png": "/static/media/work02.a3d03eb8d5a6431c2e06.png",
     "static/media/work04.png": "/static/media/work04.3813df3ee53c0b7a11cf.png",
@@ -47,11 +47,11 @@
     "static/media/main_box.png": "/static/media/main_box.610b112b0816d6ebf465.png",
     "static/media/main_est.svg": "/static/media/main_est.d296081a946e5b53ba16d5fd4d015e8c.svg",
     "index.html": "/index.html",
-    "main.3fd3da23.css.map": "/static/css/main.3fd3da23.css.map",
-    "main.a38f5e12.js.map": "/static/js/main.a38f5e12.js.map"
+    "main.222d675c.css.map": "/static/css/main.222d675c.css.map",
+    "main.fc7a6f32.js.map": "/static/js/main.fc7a6f32.js.map"
   },
   "entrypoints": [
-    "static/css/main.3fd3da23.css",
-    "static/js/main.a38f5e12.js"
+    "static/css/main.222d675c.css",
+    "static/js/main.fc7a6f32.js"
   ]
 }

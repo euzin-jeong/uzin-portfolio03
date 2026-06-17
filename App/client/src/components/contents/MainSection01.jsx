@@ -92,30 +92,7 @@ const MainSection01 = () => {
             <div id="headWork" className="main_work">
                 <h3>work</h3>
                 <div className="work_port">
-                    <div className="work s1">
-                        <h4>shopify - lewkin</h4>
-                        <div className="work_desc">
-                            <div className="work_txt">
-                                <p className="ko">
-                                    쇼핑몰(EN, AU, UK, EU, CA, HK, JP, SG) 8개국 프론트 리뉴얼 개발<br />
-                                    [현재 gl(글로벌) 통합 운영을 위한 개발 및 유지보수 진행 중]
-                                    <em>
-                                        · TOOL : Shopify Storefront API, GraphQL, JavaScript, Liquid, Figma<br />
-                                        · 카트 업데이트 이벤트 감지 후 API 호출을 통한 UI 상태 동기화<br />
-                                        · 국가 및 통화 기반 로직 처리 (localization)<br />
-                                        · 메타필드 기반 조건부 UI 렌더링<br />
-                                        · 프론트엔드 전반 담당 및 유지보수 리드<br />
-                                        · 3인 구성 / 기여도 40%
-                                    </em>
-                                </p>
-                                <div className="work_btn">
-                                    <Link to="https://lewkin.com/" target="_blank" className="ko">view site</Link>
-                                    {/* <Link to="https://github.com/uUZINN/vue-project2023" target="_blank" className="ko">code</Link> */}
-                                </div>
-                            </div>
-                            <img src={port01} alt="" aria-hidden="true" />
-                        </div>
-                    </div>
+                    
                     <div className="work s2">
                         <h4>shopify - coway</h4>
                         <div className="work_desc">
@@ -180,27 +157,54 @@ const MainSection01 = () => {
                             <img src={port04} alt="" aria-hidden="true" />
                         </div>
                     </div>
-                    {/* <div className="work s5">
-                        <h4>hardcoding - solunote</h4>
+                    <div className="work s1">
+                        <h4>shopify - lewkin</h4>
                         <div className="work_desc">
                             <div className="work_txt">
                                 <p className="ko">
-                                    B2B 커머스 자체개발 솔루션<br />
-                                    [전체 페이지 퍼블리싱 신규 구축 및 구조 설계]
+                                    쇼핑몰(EN, AU, UK, EU, CA, HK, JP, SG) 8개국 프론트 리뉴얼 개발<br />
+                                    [현재 gl(글로벌) 통합 운영을 위한 개발 및 유지보수 진행 중]
                                     <em>
-                                        · TOOL : html, css, javascript, jquery<br />
-                                        · 탭, 모달, 페이지 전환 등 인터랙션 전반 구현<br />
-                                        · 퍼블리싱 단독 수행<br />
-                                        · 1인 구성 / 기여도 100%
+                                        · TOOL : Shopify, Liquid, JavaScript, Storefront API, GraphQL, Figma<br />
+                                        · 카트 업데이트 이벤트 감지 후 API 호출을 통한 UI 상태 동기화<br />
+                                        · 국가 및 통화 기반 로직 처리 (localization)<br />
+                                        · 메타필드 기반 조건부 UI 렌더링<br />
+                                        · 프론트엔드 전반 담당 및 유지보수 리드<br />
+                                        · 3인 구성 / 기여도 40%
                                     </em>
                                 </p>
                                 <div className="work_btn">
-                                    <Link to="http://solugate.com/solutions/solutions_solunote" target="_blank" className="ko">기업용 서비스이며, 관련 소개 페이지로 이동됩니다.</Link>
+                                    <Link to="https://lewkin.com/" target="_blank" className="ko">view site</Link>
+                                    {/* <Link to="https://github.com/uUZINN/vue-project2023" target="_blank" className="ko">code</Link> */}
+                                </div>
+                            </div>
+                            <img src={port01} alt="" aria-hidden="true" />
+                        </div>
+                    </div>
+                    <div className="work s5">
+                        <h4>shopify - baerry</h4>
+                        <div className="work_desc">
+                            <div className="work_txt">
+                                <p className="ko">
+                                    뷰티 쇼핑몰(GL) 글로벌 프론트 개발<br />
+                                    [글로벌 스토어 개발 및 운영 유지보수 진행 중]
+                                    <em>
+                                        · TOOL : Shopify, Liquid, JavaScript, Storefront API, GraphQL, Figma<br />
+                                        · 국가/통화 기반 로컬라이제이션 UI 및 가격 표시 로직 구현<br />
+                                        · 카트 이벤트 감지 후 할인 조건, 프로그레스바, 금액 UI 동기화<br />
+                                        · 메타필드/메타오브젝트 기반 조건부 UI 렌더링<br />
+                                        · 상품 상세, 컬렉션, 장바구니, 검색 영역 유지보수<br />
+                                        · 프론트엔드 전반 담당 및 운영 이슈 대응<br />
+                                        · 1인 구성 / 기여도 95%
+                                    </em>
+                                </p>
+                                <div className="work_btn">
+                                    <Link to="https://thebaerry.com/" target="_blank" className="ko">view site</Link>
                                 </div>
                             </div>
                             <img src={port05} alt="" aria-hidden="true" />
                         </div>
-                    </div> */}
+                    </div>
                 </div>
             </div>
             {/* <!-- // main_work --> */}
