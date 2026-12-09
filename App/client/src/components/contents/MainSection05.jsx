@@ -21,7 +21,7 @@ const MainSection05 = () => {
                     <p className="ko">
                         NAME . 정유진<br />
                         EMAIL . <a href='mailto:dbwls9038@naver.com'>dbwls9038@naver.com</a><br />
-                        GITHUB. <a href="https://github.com/uUZINN">https://github.com/uUZINN</a>
+                        GITHUB. <a href="https://github.com/euzin-jeong">https://github.com/euzin-jeong</a>
                     </p>
                     <div className="infor_btn">
                         <p className="en2">I'd love to connect.</p>

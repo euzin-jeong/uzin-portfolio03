@@ -29,7 +29,7 @@ const MainBottom = () => {
                     <p>INNOVATE CODE IN 2025.</p>
                     <ul>
                         <li><Link to="https://uzin-portfolio.kro.kr/">website</Link></li>
-                        <li><Link to="https://github.com/uUZINN/uzin-portfolio03">interface</Link></li>
+                        <li><Link to="https://github.com/euzin-jeong/uzin-portfolio03">interface</Link></li>
                         <li><Link to="https://www.figma.com/file/L1hcYmSqFK4uU2sJLz9dx1/%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4-%EC%8B%9C%EC%95%88-%EC%9E%91%EC%97%85?type=design&node-id=409%3A10&mode=design&t=qM0Ksax3QTF0fbr8-1">design</Link></li>
                     </ul>
                 </div>
@@ -41,7 +41,7 @@ const MainBottom = () => {
             <div className="main_bottom03">
                 {/* <img src={mainBotBanner} alt="" aria-hidden="true" /> */}
                 <div className="main_bottom03_text">
-                    <Link to="https://github.com/uUZINN">
+                    <Link to="https://github.com/euzin-jeong">
                         <p>GitHub Code History</p>
                         <p className="ko">Click to move</p>
                     </Link>

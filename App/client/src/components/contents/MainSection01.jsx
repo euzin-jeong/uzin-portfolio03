@@ -83,7 +83,7 @@ const MainSection01 = () => {
                     </p>
                     <div className="ko add_text">
                         TAILORED HIGH-QUALITY WEB DEVELOPER
-                        <Link className="en2" to="https://github.com/uUZINN">https://github.com/uUZINN</Link>
+                        <Link className="en2" to="https://github.com/euzin-jeong">https://github.com/euzin-jeong</Link>
                     </div>
                 </div>
             </div>
