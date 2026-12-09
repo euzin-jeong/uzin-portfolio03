@@ -14,7 +14,7 @@ export function circle(section) {
             scrollTrigger: {
                 trigger: record,
                 start: "top bottom",
-                end: "bottom bottom",
+                end: "bottom 30%",
                 scrub: true,
             },
         });
@@ -22,14 +22,18 @@ export function circle(section) {
         rings.forEach((ring, index) => {
             const direction = index % 2 === 0 ? 1 : -1;
             rotation.to(record.querySelectorAll(ring + " img"), {
-                rotation: direction * 360 * (1.5 + index * 0.2),
+                rotation: direction * 360,
             }, 0);
         });
         rotation.to(record.querySelector(".blue_circle"), { opacity: 1 }, 0);
         rotation.to(record.querySelector(".circle"), { opacity: 0 }, 0);
 
+        const styles = getComputedStyle(document.documentElement);
+        const dark = styles.getPropertyValue("--subBg-color").trim();
+        const mint = styles.getPropertyValue("--sub-color").trim();
+
         gsap.to(document.body, {
-            "--bg-color": "#08212F",
+            "--bg-color": dark,
             ease: "none",
             scrollTrigger: {
                 trigger: section,
@@ -38,6 +42,29 @@ export function circle(section) {
                 scrub: true,
             },
         });
+
+        const background = gsap.timeline({
+            defaults: { ease: "none", duration: 1 },
+            scrollTrigger: {
+                trigger: record,
+                start: "bottom 62%",
+                endTrigger: section,
+                end: "bottom 18%",
+                scrub: true,
+            },
+        });
+
+        background.fromTo(document.body, { "--bg-color": dark }, {
+            "--bg-color": mint,
+            immediateRender: false,
+        }, 0);
+        const finalProject = record.querySelector(".work_title:last-child");
+        background.set(finalProject, { color: "#ffffff" }, 0.22);
+        background.set(finalProject, { color: dark }, 0.55);
+        background.fromTo(record.querySelector(".circle_wrap"), { filter: "brightness(1)" }, {
+            filter: "brightness(0.35)",
+            immediateRender: false,
+        }, 0);
     });
 
     return () => media.revert();

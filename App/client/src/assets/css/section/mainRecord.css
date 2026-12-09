@@ -1,8 +1,5 @@
 #mainSection3 {
-    --work-transition-depth: clamp(10rem, 17vw, 22rem);
-    padding-bottom: var(--work-transition-depth);
-    background: linear-gradient(to bottom, transparent, var(--sub-color))
-        bottom / 100% var(--work-transition-depth) no-repeat;
+    padding-bottom: clamp(3rem, 5vw, 6rem);
 }
 
 .main_record {
@@ -24,6 +21,8 @@
 .circle_cont {
     position: absolute;
     inset: 0;
+    width: min(100%, 100svh);
+    margin-inline: auto;
 }
 
 .blue_circle {
