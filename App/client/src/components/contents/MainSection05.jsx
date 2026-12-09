@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import draw02Blue from '../../assets/img/draw02_blue.png';
+import hoodieBicycle from '../../assets/img/euzin-hoodie-bicycle.png';
 import footLogoBlue from '../../assets/img/foot_logo_blue.png';
 
 const MainSection05 = () => {
@@ -29,7 +29,7 @@ const MainSection05 = () => {
                     </div>
                 </div>
                 <div className="infor_right">
-                    <img className="bike_img" src={draw02Blue} alt="" aria-hidden="true" />
+                    <img className="bike_img" src={hoodieBicycle} alt="" aria-hidden="true" />
                     <img className="foot_logo" src={footLogoBlue} alt="" aria-hidden="true" />
                 </div>
             </div>

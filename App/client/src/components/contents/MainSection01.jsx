@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import draw01 from '../../assets/img/draw01.png';
-import draw02 from '../../assets/img/draw02.png';
+import hoodieStanding from '../../assets/img/euzin-hoodie-standing.png';
+import hoodieBicycle from '../../assets/img/euzin-hoodie-bicycle.png';
 import port01 from '../../assets/img/port01.png';
 import port02 from '../../assets/img/port02.png';
 import port03 from '../../assets/img/port03.png';
@@ -63,7 +63,7 @@ const MainSection01 = () => {
                         <li>PLANNING</li>
                         <li>MARKETING</li>
                     </ul>
-                    <img className="draw_tall parallax__item__desc" src={draw01} alt="" aria-hidden="true" />
+                    <img className="draw_tall parallax__item__desc" src={hoodieStanding} alt="" aria-hidden="true" />
                     <ul>
                         <span className="en2">ATTRIBUTE SCORES</span>
                         <li>WEB DEVELOP</li>
@@ -227,7 +227,7 @@ const MainSection01 = () => {
                         CREATING MEMORABLE
                         SITES WITH YOU
                     </h3>
-                    <img className="parallax__item__bike" src={draw02} alt="" aria-hidden="true" />
+                    <img className="parallax__item__bike" src={hoodieBicycle} alt="" aria-hidden="true" />
                     <h3 className='split'>& TAILORED WEBSITES.</h3>
                     <p className='split'>ALWAYS BESPOKE. NEVER OFF-THE-SHELF.</p>
                 </div>
