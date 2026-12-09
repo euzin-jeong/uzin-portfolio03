@@ -1,131 +1,89 @@
-import React, { useEffect, useState } from 'react'
-// import LoadGridItem from '../../assets/img/loading-min.jpg';
-// import gsap from 'gsap';
-import "../../assets/css/section/loading.css";
-
-
+import React, { useEffect, useState } from 'react';
+import '../../assets/css/section/loading.css';
 
 const Loading = () => {
-
-    const [c, setC] = useState(0);
-    const [fadeOut, setFadeOut] = useState(false);
+    const [progress, setProgress] = useState(0);
+    const [dismissed, setDismissed] = useState(false);
 
     useEffect(() => {
-        const intervalId = setInterval(() => {
-            if (c < 100) {
-                setC(prevC => prevC + 1);
-            } else {
-                clearInterval(intervalId);
-                // 2초 뒤에 화면이 서서히 사라지도록 설정
-                setTimeout(() => {
-                    setFadeOut(true);
-                    document.body.style.overflow = '';
-                }, 2500);
+        const images = Array.from(document.querySelectorAll('#wrap img'))
+            .filter(image => image.loading !== 'lazy');
+        const total = images.length + 2;
+        let completed = 0;
+        let active = true;
+        let finishTimer;
+        const deadline = window.setTimeout(() => setDismissed(true), 12000);
+
+        function advance() {
+            if (!active) return;
+            completed += 1;
+            setProgress(Math.floor(completed * 100 / total));
+            if (completed === total) {
+                window.clearTimeout(deadline);
+                finishTimer = window.setTimeout(() => setDismissed(true), 180);
             }
-        }, 20);
+        }
+
+        const stopWatching = images.map(image => {
+            if (image.complete) {
+                advance();
+                return () => {};
+            }
+            function settle() {
+                cleanup();
+                advance();
+            }
+            function cleanup() {
+                image.removeEventListener('load', settle);
+                image.removeEventListener('error', settle);
+            }
+            image.addEventListener('load', settle);
+            image.addEventListener('error', settle);
+            return cleanup;
+        });
+
+        if (document.readyState === 'complete') advance();
+        else window.addEventListener('load', advance, { once: true });
+
+        Promise.resolve(document.fonts?.ready).then(advance, advance);
 
         return () => {
-            clearInterval(intervalId);
+            active = false;
+            stopWatching.forEach(stop => stop());
+            window.removeEventListener('load', advance);
+            window.clearTimeout(deadline);
+            window.clearTimeout(finishTimer);
         };
-    }, [c]);
-
-    // 화면이 서서히 사라지는 클래스를 추가
-    const loaderClasses = `loader loading-page ${fadeOut ? 'fade-out' : ''}`;
-
+    }, []);
 
     return (
-        <div className={loaderClasses} id='loader'>
+        <div
+            className={`loader loading-page${dismissed ? ' fade-out' : ''}`}
+            id="loader"
+            aria-hidden={dismissed}
+        >
             <div className="loader-logo-wrap">
-                <h1 className="main_logo">
+                <div className="main_logo" aria-hidden="true">
                     <svg viewBox="0 0 1900 250">
-                        <text x="50%" y="50%" text-anchor="middle" dy="50px">loading</text>
+                        <text x="50%" y="50%" textAnchor="middle" dy="50">loading</text>
                     </svg>
-                </h1>
-                <div class="counter">
-                    <h1>{c}%</h1>
-                    <hr style={{ width: `${c}%`, marginLeft: '0%' }} />
+                </div>
+                <div
+                    className="counter"
+                    role="progressbar"
+                    aria-label="페이지 로딩"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={progress}
+                >
+                    <span>{progress}%</span>
+                    <div className="loading-track">
+                        <div className="loading-fill" style={{ width: `${progress}%` }} />
+                    </div>
                 </div>
             </div>
-            {/* <div className="load_grid">
-                <div className="load_grid-item">
-                    <img src={LoadGridItem} />
-                </div>
-                <div className="load_grid-item">
-                    <img src={LoadGridItem} />
-                </div>
-                <div className="load_grid-item">
-                    <img src={LoadGridItem} />
-                </div>
-                <div className="load_grid-item">
-                    <img src={LoadGridItem} />
-                </div>
-                <div className="load_grid-item">
-                    <img src={LoadGridItem} />
-                </div>
-                <div className="load_grid-item">
-                    <img src={LoadGridItem} />
-                </div>
-                <div className="load_grid-item">
-                    <img src={LoadGridItem} />
-                </div>
-                <div className="load_grid-item">
-                    <img src={LoadGridItem} />
-                </div>
-
-                <div className="load_grid-item">
-                    <img src={LoadGridItem} />
-                </div>
-                <div className="load_grid-item">
-                    <img src={LoadGridItem} />
-                </div>
-                <div className="load_grid-item">
-                    <img src={LoadGridItem} />
-                </div>
-                <div className="load_grid-item">
-                    <img src={LoadGridItem} />
-                </div>
-                <div className="load_grid-item">
-                    <img src={LoadGridItem} />
-                </div>
-                <div className="load_grid-item">
-                    <img src={LoadGridItem} />
-                </div>
-                <div className="load_grid-item">
-                    <img src={LoadGridItem} />
-                </div>
-                <div className="load_grid-item">
-                    <img src={LoadGridItem} />
-                </div>
-
-                <div className="load_grid-item">
-                    <img src={LoadGridItem} />
-                </div>
-                <div className="load_grid-item">
-                    <img src={LoadGridItem} />
-                </div>
-                <div className="load_grid-item">
-                    <img src={LoadGridItem} />
-                </div>
-                <div className="load_grid-item">
-                    <img src={LoadGridItem} />
-                </div>
-                <div className="load_grid-item">
-                    <img src={LoadGridItem} />
-                </div>
-                <div className="load_grid-item">
-                    <img src={LoadGridItem} />
-                </div>
-                <div className="load_grid-item">
-                    <img src={LoadGridItem} />
-                </div>
-                <div className="load_grid-item">
-                    <img src={LoadGridItem} />
-                </div>
-
-            </div> */}
-
         </div>
-    )
-}
+    );
+};
 
-export default Loading
+export default Loading;

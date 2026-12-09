@@ -1,23 +1,17 @@
-import React, { useEffect } from 'react'
+import React, { useLayoutEffect, useRef } from 'react'
 import harugyeol from '../../assets/img/harugyeol-portfolio-card.png';
 import mobile02 from '../../assets/img/mobile02.png';
 import macbook from '../../assets/img/Macbook.png';
 import { timeLine } from '../../assets/js/timeLine';
-import imagesLoaded from 'imagesloaded';
 
 
 const MainSection01One = () => {
 
-    useEffect(() => {
-        const target = document.getElementById('mainMobile')
-
-        imagesLoaded(target, { background: true }, () => {
-            timeLine()
-        })
-    }, [])
+    const sectionRef = useRef(null);
+    useLayoutEffect(() => timeLine(sectionRef.current), []);
 
     return (
-        <div id="mainMobile" className="main_mobile">
+        <div ref={sectionRef} id="mainMobile" className="main_mobile">
             <div className="mobile_ani">
                 <div className="mobile01">
                     <img className="i1" src={mobile02} alt="" aria-hidden="true" />

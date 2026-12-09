@@ -184,8 +184,13 @@
 }
 
 @media(max-width: 650px) {
-    .main_work h3 {
-        top: 70px;
+    .main_work h3,
+    .work_port .work {
+        position: static;
+    }
+
+    .work_port .work:hover {
+        width: 95%;
     }
 
     .work_port .work h4 {

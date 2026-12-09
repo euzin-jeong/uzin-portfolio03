@@ -345,6 +345,37 @@
 }
 
 @media (max-width: 600px) {
+    .main_container {
+        height: auto;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .main_content,
+    .main_bottom {
+        position: static;
+        transform: none;
+    }
+
+    .main_bottom {
+        padding: 1rem;
+    }
+
+    .main_header {
+        gap: 0.75rem;
+    }
+
+    .main_header a {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .main_header p {
+        text-align: center;
+    }
+
     .main_header a {
         font-size: 5rem;
         letter-spacing: -3px;
@@ -384,7 +415,7 @@
     }
 
     .main_bottom02 p.ko {
-        font-size: 1.5vw;
+        font-size: max(0.7rem, 1.5vw);
         line-height: 1.5;
     }
 }

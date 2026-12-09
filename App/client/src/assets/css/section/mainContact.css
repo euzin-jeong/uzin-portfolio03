@@ -572,6 +572,23 @@
         width: 100%;
     }
 
+    .comment_wrap .text {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .comment_wrap .text > span,
+    .comment_wrap > div:nth-child(2n) .text > span {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 0.5rem;
+    }
+
+    .comment_wrap .text span.date,
+    .comment_wrap > div:nth-child(2n) .text span.date {
+        margin: 0;
+    }
+
     .comment_wrap>div:nth-child(2n) .comment_cont {
         width: auto;
     }
@@ -590,8 +607,8 @@
     .contact_input label span,
     .contact_input label input,
     .contact_input label textarea {
-        font-size: 3vw;
-        padding-top: 0vw;
+        font-size: 1rem;
+        padding-top: 0;
     }
 
     .contact_input label {
@@ -668,8 +685,9 @@
     }
 
     .infor_box p.ko {
-        font-size: 3vw;
+        font-size: max(0.75rem, 3vw);
         margin: 3vw 0;
+        overflow-wrap: anywhere;
     }
 
     .infor_box p.en2 {

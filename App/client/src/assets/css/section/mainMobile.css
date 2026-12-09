@@ -80,16 +80,41 @@
     }
 }
 
-@media(max-width: 650px) {
-
-    .mobile_ani {
-        margin: 34vw auto 40vw;
+@media (max-width: 650px) {
+    .main_mobile {
+        height: auto;
+        padding: 16vw 4vw;
     }
 
+    .mobile_ani {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        align-items: center;
+    }
+
+    .mobile_ani .mobile01,
+    .mobile_ani .macbook,
     .mobile_ani .mobile02 {
-        margin-left: -18.5vw;
-        background-position-y: 3.5vw;
+        grid-row: 1;
+        min-width: 0;
+        margin: 0;
         padding: 0;
-        background-size: 50%;
+        background: none;
+    }
+
+    .mobile_ani .mobile01 { grid-column: 2 / 6; }
+    .mobile_ani .macbook { grid-column: 4 / 10; }
+    .mobile_ani .mobile02 { grid-column: 9 / 13; }
+
+    .mobile_ani .mobile01 img {
+        transform: translateY(4vw) rotate(-13deg);
+        margin: 0;
+    }
+
+    .mobile_ani .mobile02 img {
+        transform: translateY(4vw) rotate(9deg);
     }
 }

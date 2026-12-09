@@ -1,28 +1,26 @@
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 
-export function timeLine() {
+export function timeLine(section) {
     gsap.registerPlugin(ScrollTrigger);
-    ScrollTrigger.normalizeScroll({
-        allowNestedScroll: true
+
+    const media = gsap.matchMedia();
+    media.add("(min-width: 651px) and (prefers-reduced-motion: no-preference)", () => {
+        const cards = gsap.utils.selector(section);
+        gsap.timeline({
+            scrollTrigger: {
+                trigger: section,
+                start: "top top",
+                end: "+=2000",
+                scrub: true,
+                pin: true,
+                anticipatePin: 1,
+            },
+        })
+            .from(cards(".i2"), { y: -200, autoAlpha: 0, borderRadius: 200 })
+            .from(cards(".i1"), { y: 200, autoAlpha: 0, borderRadius: 200 })
+            .from(cards(".i3"), { y: -200, autoAlpha: 0, borderRadius: 200 });
     });
 
-
-
-    const ani2 = gsap.timeline();
-    ani2.from(".mobile_ani .i2", { y: -200, autoAlpha: 0, borderRadius: 200 })
-        .from(".mobile_ani .i1", { y: 200, autoAlpha: 0, borderRadius: 200 })
-        .from(".mobile_ani .i3", { y: -200, autoAlpha: 0, borderRadius: 200 })
-
-    ScrollTrigger.create({
-        animation: ani2,
-        trigger: ".main_mobile",
-        start: "top top",
-        end: "+=2000",
-        scrub: true,
-        pin: true,
-        anticipatePin: 1,
-    });
-
+    return () => media.revert();
 }
-
