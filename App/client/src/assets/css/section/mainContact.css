@@ -431,6 +431,7 @@
 
 .infor_right img.bike_img {
     width: 60%;
+    filter: hue-rotate(84deg) brightness(0.94);
 }
 
 .infor_right img.foot_logo {
