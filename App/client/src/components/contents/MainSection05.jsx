@@ -5,7 +5,7 @@ import footLogoBlue from '../../assets/img/foot_logo_blue.png';
 
 const MainSection05 = () => {
     return (
-        <section id="mainSection" className="cont_container">
+        <footer id="footer" className="cont_container">
             <h3 className="cont_title">Please get in touch!</h3>
             <p className="cont_ment">I'm always here, waiting.</p>
             <p className="cont_ment en">by Euzin</p>
@@ -33,7 +33,7 @@ const MainSection05 = () => {
                     <img className="foot_logo" src={footLogoBlue} alt="" aria-hidden="true" />
                 </div>
             </div>
-        </section>
+        </footer>
     )
 }
 

@@ -6,6 +6,7 @@
 #mainSection.cont_container,
 #mainSection2,
 #mainSection3,
+#footer,
 #mainMo {
     position: relative;
     z-index: 9999;
@@ -321,6 +322,10 @@
     cursor: pointer;
 }
 
+
+#footer {
+    background-color: var(--subBg-color);
+}
 
 .cont_title {
     font-size: 16vw;
