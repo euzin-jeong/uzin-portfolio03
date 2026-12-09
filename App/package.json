@@ -4,11 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "build": "npm --prefix client install --no-audit --no-fund && npm --prefix client run build"
   },
   "engines": {
-    "node": "18.18.2",
-    "npm": "10.2.5"
+    "node": "22.x"
   },
   "keywords": [],
   "author": "",

@@ -5,7 +5,8 @@ const commentSchema = new mongoose.Schema(
         commentNum: Number,
         comment: String,
         nickName: String,
-        password: String,
+        password: { type: String, select: false },
+        passwordHash: { type: String, select: false },
         uploadTime: {
             type: Date,
             default: Date.now
@@ -16,4 +17,4 @@ const commentSchema = new mongoose.Schema(
 
 const Comment = mongoose.model("Comment", commentSchema);
 
-module.exports = { Comment };
+module.exports = { Comment, mongoose };

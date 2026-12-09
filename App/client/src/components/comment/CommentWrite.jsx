@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import axios from 'axios';
 
-const CommentWrite = () => {
+const CommentWrite = ({ onChange }) => {
     const [comment, setComment] = useState("");
     const [nickName, setNickName] = useState("");
     const [password, setPassword] = useState("");
@@ -24,13 +24,11 @@ const CommentWrite = () => {
         axios.post("/api/comment/submit", body)
             .then((response) => {
                 if (response.data.success) {
-                    response.data.comment = comment;
-                    console.log(comment)
-
                     alert("소중한 댓글 감사합니다! 😎")
                     setComment('');
                     setNickName('');
                     setPassword('');
+                    onChange();
 
 
                 } else {
