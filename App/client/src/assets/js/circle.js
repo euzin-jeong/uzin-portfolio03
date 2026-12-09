@@ -1,83 +1,44 @@
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 
-export function circle() {
+export function circle(section) {
     gsap.registerPlugin(ScrollTrigger);
 
-    const ani3 = gsap.timeline();
-    ani3.to(".circle .c1, .circle .c3, .circle .c5", { rotation: 180 });
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+        const record = section.querySelector(".main_record");
+        const rings = [".c1", ".c2", ".c3", ".c4", ".c5", ".c6"];
 
-    const ani5 = gsap.timeline();
-    ani5.to(".blue_circle .c1, .blue_circle .c3, .blue_circle .c5", { rotation: 180 });
+        const rotation = gsap.timeline({
+            defaults: { ease: "none", duration: 1 },
+            scrollTrigger: {
+                trigger: record,
+                start: "top bottom",
+                end: "bottom bottom",
+                scrub: true,
+            },
+        });
 
-    const ani4 = gsap.timeline();
-    ani4.to(".circle .c2, .circle .c4, .circle .c6", { rotation: -180 });
+        rings.forEach((ring, index) => {
+            const direction = index % 2 === 0 ? 1 : -1;
+            rotation.to(record.querySelectorAll(ring + " img"), {
+                rotation: direction * 360 * (1.5 + index * 0.2),
+            }, 0);
+        });
+        rotation.to(record.querySelector(".blue_circle"), { opacity: 1 }, 0);
+        rotation.to(record.querySelector(".circle"), { opacity: 0 }, 0);
 
-    const ani6 = gsap.timeline();
-    ani6.to(".blue_circle .c2, .blue_circle .c4, .blue_circle .c6", { rotation: -180 });
-
-    const masterTimeline = gsap.timeline();
-    masterTimeline.add(ani3, 0).add(ani4, 0);
-
-    const masterTimeline2 = gsap.timeline();
-    masterTimeline2.add(ani5, 0).add(ani6, 0);
-
-
-    ScrollTrigger.create({
-        animation: masterTimeline,
-        trigger: ".circle",
-        start: "+=2000 center",
-        scrub: true,
-        pin: true,
-        anticipatePin: 1,
-        endTrigger: ".end-trigger",
-        duration: 10,
+        gsap.to(document.body, {
+            "--bg-color": "#08212F",
+            ease: "none",
+            scrollTrigger: {
+                trigger: section,
+                start: 0,
+                end: "top center",
+                scrub: true,
+            },
+        });
     });
 
-    ScrollTrigger.create({
-        animation: masterTimeline2,
-        trigger: ".blue_circle",
-        start: "+=2000 center",
-        scrub: true,
-        pin: true,
-        anticipatePin: 1,
-        endTrigger: ".end-trigger",
-        duration: 10,
-
-    });
-
-
-    let lastScrollTop = 0;
-
-    function getScrollDirection() {
-        const st = window.pageYOffset || document.documentElement.scrollTop;
-        const scrollDirection = st > lastScrollTop ? 'down' : 'up';
-        lastScrollTop = st <= 0 ? 0 : st;
-        return scrollDirection;
-    }
-
-    window.addEventListener('scroll', function () {
-        const scrollDirection = getScrollDirection();
-
-        if (scrollDirection === 'down') {
-            gsap.to('.blue_circle', { opacity: 1, duration: 30 });
-            gsap.to('.circle', { opacity: 0, duration: 30 });
-        } else {
-            gsap.to('.circle', { opacity: 0.8, duration: 10 });
-            gsap.to('.blue_circle', { opacity: 0, duration: 20 });
-        }
-    });
-
-    // 전체 배경 변경
-    let bg = gsap.timeline({
-        scrollTrigger: {
-            start: 0,
-            end: "max",
-            scrub: true
-        }
-    });
-
-    bg.to("body", { "--bg-color": "#192928" });
-    bg.to("body", { "--bg-color": "#10252B" });
-    bg.to("body", { "--bg-color": "#08212F" });
+    return () => media.revert();
 }

@@ -46,6 +46,11 @@
 }
 
 .mobile_ani .mobile02 img {
+    width: 505px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 505 / 586;
+    object-fit: cover;
     transform: translate3d(0px, 6em, 0px) scale3d(1, 1, 1) rotateZ(11deg);
 }
 

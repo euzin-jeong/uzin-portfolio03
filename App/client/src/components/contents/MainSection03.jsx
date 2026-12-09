@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import circle01 from '../../assets/img/circle01.png';
 import circle02 from '../../assets/img/circle02.png';
@@ -22,21 +22,15 @@ import work05 from '../../assets/img/work05.png';
 import work06 from '../../assets/img/work06.png';
 
 import { circle } from '../../assets/js/circle';
-import imagesLoaded from 'imagesloaded';
 
 
 const MainSection03 = () => {
 
-    useEffect(() => {
-        const target = document.getElementById('mainSection3')
-
-        imagesLoaded(target, { background: true }, () => {
-            circle()
-        })
-    }, [])
+    const sectionRef = useRef(null);
+    useLayoutEffect(() => circle(sectionRef.current), []);
 
     return (
-        <section id="mainSection3" className="cont_container mainSection_03">
+        <section ref={sectionRef} id="mainSection3" className="cont_container mainSection_03">
             <div className="main_text02">
                 <h3 className='split'>
                     <span>A frontend developer el-</span>
@@ -51,7 +45,7 @@ const MainSection03 = () => {
             </div>
             <div className="main_record">
 
-                <div className="circle_wrap">
+                <div className="circle_wrap" aria-hidden="true">
                     <div className="circle_cont">
                         <div className="circle">
                             <div className="parallax__item__img c1">

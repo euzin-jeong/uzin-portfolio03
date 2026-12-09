@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import mobile01 from '../../assets/img/mobile01.png';
+import harugyeol from '../../assets/img/harugyeol-portfolio-card.png';
 import mobile02 from '../../assets/img/mobile02.png';
 import macbook from '../../assets/img/Macbook.png';
 import { timeLine } from '../../assets/js/timeLine';
@@ -26,7 +26,7 @@ const MainSection01One = () => {
                     <img className="i2" src={macbook} alt="" aria-hidden="true" />
                 </div>
                 <div className="mobile02">
-                    <img className="i3" src={mobile01} alt="" aria-hidden="true" />
+                    <img className="i3" src={harugyeol} width="505" height="586" alt="하루결 앱의 오늘의 습관 화면" />
                 </div>
             </div>
 
