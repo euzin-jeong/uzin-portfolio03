@@ -63,7 +63,9 @@ const MainSection01 = () => {
                         <li>PLANNING</li>
                         <li>MARKETING</li>
                     </ul>
-                    <img className="draw_tall parallax__item__desc" src={hoodieStanding} alt="" aria-hidden="true" />
+                    <span className="character_art draw_tall parallax__item__desc" aria-hidden="true">
+                        <img src={hoodieStanding} alt="" />
+                    </span>
                     <ul>
                         <span className="en2">ATTRIBUTE SCORES</span>
                         <li>WEB DEVELOP</li>
@@ -227,7 +229,9 @@ const MainSection01 = () => {
                         CREATING MEMORABLE
                         SITES WITH YOU
                     </h3>
-                    <img className="parallax__item__bike" src={hoodieBicycle} alt="" aria-hidden="true" />
+                    <span className="character_art bicycle_art parallax__item__bike" aria-hidden="true">
+                        <img src={hoodieBicycle} alt="" />
+                    </span>
                     <h3 className='split'>& TAILORED WEBSITES.</h3>
                     <p className='split'>ALWAYS BESPOKE. NEVER OFF-THE-SHELF.</p>
                 </div>

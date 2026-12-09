@@ -429,7 +429,7 @@
     margin-top: -2vw;
 }
 
-.infor_right img.bike_img {
+.infor_right .bike_img {
     width: 60%;
     filter: hue-rotate(84deg) brightness(0.94);
 }
@@ -651,7 +651,7 @@
         display: none;
     }
 
-    .infor_right img.bike_img {
+    .infor_right .bike_img {
         width: 50%;
     }
 

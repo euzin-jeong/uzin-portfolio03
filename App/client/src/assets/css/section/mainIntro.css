@@ -1,13 +1,34 @@
+.character_art {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: middle;
+}
+
+.character_art img {
+    position: absolute;
+    display: block;
+    max-width: none;
+    height: auto;
+}
+
 .main_intro {
     margin-top: -7vw;
 }
 
 .main_intro .draw_tall {
     width: 20%;
+    aspect-ratio: 400 / 1101;
     margin-left: -8vw;
     position: relative;
     z-index: 99;
     margin-bottom: -6vw;
+}
+
+.draw_tall img {
+    width: 188.24%;
+    left: -38.05%;
+    top: -2.74%;
 }
 
 .main_intro .intro_word {

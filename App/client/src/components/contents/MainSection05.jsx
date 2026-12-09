@@ -29,7 +29,9 @@ const MainSection05 = () => {
                     </div>
                 </div>
                 <div className="infor_right">
-                    <img className="bike_img" src={hoodieBicycle} alt="" aria-hidden="true" />
+                    <span className="character_art bicycle_art bike_img" aria-hidden="true">
+                        <img src={hoodieBicycle} alt="" />
+                    </span>
                     <img className="foot_logo" src={footLogoBlue} alt="" aria-hidden="true" />
                 </div>
             </div>

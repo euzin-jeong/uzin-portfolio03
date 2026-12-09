@@ -28,7 +28,17 @@
     text-align: center;
 }
 
-.bike_cont img {
+.bicycle_art {
+    aspect-ratio: 1538 / 1564;
+}
+
+.bicycle_art img {
+    width: 113.79%;
+    left: -6.9%;
+    top: -7.05%;
+}
+
+.bike_cont .bicycle_art {
     width: 45%;
     margin-bottom: -1vw;
     text-align: center;
