@@ -429,9 +429,13 @@
     margin-top: -2vw;
 }
 
+.footer_bicycle_palette {
+    position: absolute;
+}
+
 .infor_right .bike_img {
     width: 60%;
-    filter: hue-rotate(84deg) brightness(0.94);
+    filter: url(#footer-bicycle-colors);
 }
 
 .infor_right img.foot_logo {
