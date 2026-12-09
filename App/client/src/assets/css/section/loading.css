@@ -36,7 +36,7 @@ body::-webkit-scrollbar {
 .loader-logo-wrap .main_logo text {
     font-size: 150px;
     animation: none;
-    fill: transparent;
+    fill: url(#loading-progress-fill);
     stroke: var(--main-color);
     stroke-width: 2px;
 }
@@ -50,18 +50,6 @@ body::-webkit-scrollbar {
     line-height: 1.2;
 }
 
-.loading-track {
-    height: 3px;
-    margin-top: 0.55rem;
-    background-color: rgba(220, 234, 136, 0.24);
-}
-
-.loading-fill {
-    height: 100%;
-    background-color: var(--main-color);
-    transition: width 150ms linear;
-}
-
 @media (max-width: 600px) {
     .loader-logo-wrap .main_logo text {
         font-size: 240px;
@@ -69,13 +57,8 @@ body::-webkit-scrollbar {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .loader,
-    .loading-fill {
+    .loader {
         transition: none;
     }
 
-    .loader-logo-wrap .main_logo text {
-        animation: none;
-        fill: var(--main-color);
-    }
 }

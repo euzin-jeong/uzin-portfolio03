@@ -65,6 +65,12 @@ const Loading = () => {
             <div className="loader-logo-wrap">
                 <div className="main_logo" aria-hidden="true">
                     <svg viewBox="0 0 1900 250">
+                        <defs>
+                            <linearGradient id="loading-progress-fill" x1="0" y1="100%" x2="0" y2="0">
+                                <stop offset={`${progress}%`} stopColor="var(--main-color)" />
+                                <stop offset={`${progress}%`} stopColor="var(--main-color)" stopOpacity="0" />
+                            </linearGradient>
+                        </defs>
                         <text x="50%" y="50%" textAnchor="middle" dy="50">loading</text>
                     </svg>
                 </div>
@@ -77,9 +83,6 @@ const Loading = () => {
                     aria-valuenow={progress}
                 >
                     <span>{progress}%</span>
-                    <div className="loading-track">
-                        <div className="loading-fill" style={{ width: `${progress}%` }} />
-                    </div>
                 </div>
             </div>
         </div>
