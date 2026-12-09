@@ -319,12 +319,11 @@
     .main_career .career_bg {
         position: absolute;
         top: 0;
-        left: 50%;
+        left: 0;
         width: 100%;
         margin-top: 60%;
         height: auto;
         z-index: -1;
-        transform: translateX(-50%);
         overflow: hidden;
         display: flex;
         justify-content: center;
